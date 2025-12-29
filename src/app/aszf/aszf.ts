@@ -18,7 +18,7 @@ export class Aszf {
   startDate: string = '';
   endDate: string = '';
   isAccepted: boolean = false;
-  isSendingInProgress: boolean = false;
+  isSendingInProgress: boolean = true;
   isSuccess: boolean = false;
   isError: boolean = false;
   isTermsModalOpen: boolean = false;
