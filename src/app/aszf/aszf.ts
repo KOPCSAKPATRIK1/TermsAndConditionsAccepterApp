@@ -3,10 +3,11 @@ import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { environment } from '../../environments/environment.prod';
 import emailjs from '@emailjs/browser';
+import { FullScreenModal } from '../full-screen-modal/full-screen-modal';
 
 @Component({
   selector: 'app-aszf',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, FullScreenModal],
   templateUrl: './aszf.html',
   styleUrl: './aszf.css',
 })
@@ -19,6 +20,7 @@ export class Aszf {
   isSendingInporgress: boolean = false;
   isSuccess: boolean = false;
   isError: boolean = false;
+  isTermsModalOpen: boolean = false;
 
   private emailjsServiceId = environment.emailjsServiceId;
   private emailjsTemplateId = environment.emailjsTemplateId; 
