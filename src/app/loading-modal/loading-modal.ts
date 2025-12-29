@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, input, Input, signal } from '@angular/core';
 
 @Component({
   selector: 'app-loading-modal',
@@ -8,13 +8,13 @@ import { Component, Input } from '@angular/core';
   styleUrl: './loading-modal.css',
 })
 export class LoadingModal {
-@Input() isLoading: boolean = false;
-  @Input() isSuccess: boolean = false;
-  @Input() isError: boolean = false;
-  @Input() loadingTitle: string = 'Sending...';
-  @Input() loadingMessage: string = 'Please wait.';
-  @Input() successTitle: string = '✓ Success!';
-  @Input() successMessage: string = 'Operation completed successfully.';
-  @Input() errorTitle: string = '✗ Error';
-  @Input() errorMessage: string = 'An error occurred. Please try again.';
+  isLoading = input<boolean>(false);
+  isSuccess = input<boolean>(false);
+  isError = input<boolean>(false);
+  loadingTitle = input<string>('Sending...');
+  loadingMessage = input<string>('Please wait.');
+  successTitle = input<string>('✓ Success!');
+  successMessage = input<string>('Operation completed successfully.');
+  errorTitle = input<string>('✗ Error');
+  errorMessage = input<string>('An error occurred. Please try again.');
 }
