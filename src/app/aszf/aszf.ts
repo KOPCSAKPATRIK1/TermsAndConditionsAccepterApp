@@ -4,10 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { environment } from '../../environments/environment.prod';
 import emailjs from '@emailjs/browser';
 import { FullScreenModal } from '../full-screen-modal/full-screen-modal';
+import { LoadingModal } from '../loading-modal/loading-modal';
 
 @Component({
   selector: 'app-aszf',
-  imports: [FormsModule, CommonModule, FullScreenModal],
+  imports: [FormsModule, CommonModule, FullScreenModal, LoadingModal],
   templateUrl: './aszf.html',
   styleUrl: './aszf.css',
 })
@@ -17,7 +18,7 @@ export class Aszf {
   startDate: string = '';
   endDate: string = '';
   isAccepted: boolean = false;
-  isSendingInporgress: boolean = false;
+  isSendingInProgress: boolean = false;
   isSuccess: boolean = false;
   isError: boolean = false;
   isTermsModalOpen: boolean = false;
@@ -38,8 +39,8 @@ export class Aszf {
   }
 
   async onSubmit(): Promise<void> {
-    if (this.isFormValid && !this.isSendingInporgress) {
-      this.isSendingInporgress = true;
+    if (this.isFormValid && !this.isSendingInProgress) {
+      this.isSendingInProgress = true;
       this.isSuccess = false;
       this.isError = false;
 
@@ -66,6 +67,7 @@ export class Aszf {
 
         console.log('SUCCESS!', response.status, response.text);
         
+        this.isSendingInProgress = false;
         this.isSuccess = true;
         this.cdr.detectChanges();
         
@@ -73,18 +75,17 @@ export class Aszf {
 
         setTimeout(() => {
           this.isSuccess = false;
-          this.isSendingInporgress = false;
           this.cdr.detectChanges();
         }, 3000);
 
       } catch (error) {
         console.error('❌ Email küldési hiba:', error);
+        this.isSendingInProgress = false;
         this.isError = true;
         this.cdr.detectChanges();
         
         setTimeout(() => {
           this.isError = false;
-          this.isSendingInporgress = false;
           this.cdr.detectChanges();
         }, 3000);
       }

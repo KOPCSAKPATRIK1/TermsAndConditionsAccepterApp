@@ -1,0 +1,26 @@
+@if (isLoading || isSuccess || isError) {
+  <div class="loading-modal-backdrop"></div>
+  <div class="loading-modal">
+    <div class="loading-modal-content text-center py-5">
+      
+      @if (!isSuccess && !isError) {
+        <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <h5 class="mb-2">{{ loadingTitle }}</h5>
+        <p class="text-muted mb-0">{{ loadingMessage }}</p>
+      }
+
+      @if (isSuccess) {
+        <h5 class="mb-3 text-success">{{ successTitle }}</h5>
+        <p class="text-muted mb-0" [innerHTML]="successMessage"></p>
+      }
+
+      @if (isError) {
+        <h5 class="mb-3 text-danger">{{ errorTitle }}</h5>
+        <p class="text-muted mb-0" [innerHTML]="errorMessage"></p>
+      }
+
+    </div>
+  </div>
+}
