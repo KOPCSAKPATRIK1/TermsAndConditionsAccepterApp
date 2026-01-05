@@ -60,7 +60,7 @@ export class Aszf {
         };
 
         const userTemplateParams = {
-          to_email: this.email,      // A kitöltő kapja meg
+          to_email: this.email, 
           to_name: this.name,
           
         };
@@ -73,7 +73,7 @@ export class Aszf {
 
         await emailjs.send(
           this.emailjsServiceId,
-          this.emailjsToUserTemplateId, // A kért új template ID
+          this.emailjsToUserTemplateId,
           userTemplateParams
         );
 
@@ -86,7 +86,7 @@ export class Aszf {
         this.resetForm();
 
         setTimeout(() => {
-          window.location.href = 'https://www.google.com';
+          window.location.href = 'https://drive.google.com/file/d/1L1xA8LOM1hsyLgNMRB0ZGtVnd1r7bZ3J/view';
         }, 2000);
 
       } catch (error) {
