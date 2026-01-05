@@ -26,6 +26,7 @@ export class Aszf {
   private emailjsServiceId = environment.emailjsServiceId;
   private emailjsTemplateId = environment.emailjsTemplateId; 
   private emailjsPublicKey = environment.emailjsPublicKey; 
+  private emailjsToUserTemplateId = environment.emailjsToUserTemplateId;
 
   constructor(private cdr: ChangeDetectorRef) {
     emailjs.init(this.emailjsPublicKey);
@@ -49,20 +50,31 @@ export class Aszf {
       const acceptingDate = new Date().toLocaleString('hu-HU');
 
       try {
-        const templateParams = {
-          to_email: 'kopcsakpatrik1@gmail.com',
+        const adminTemplateParams = {
+          email: 'kopcsakpatrik1@gmail.com',
           from_name: this.name,
           from_email: this.email,
           erkezes_datum: startDateFormatted,
           tavozas_datum: endDateFormatted,
-          elfogadas_ideje: acceptingDate,
-          message: `${this.name} elfogadta az ASZF-et.\n\nAdatok:\n- Név: ${this.name}\n- Email: ${this.email}\n- Érkezés: ${startDateFormatted}\n- Távozás: ${endDateFormatted}\n- Elfogadás időpontja: ${acceptingDate}`
+          elfogadas_ideje: acceptingDate,          
+        };
+
+        const userTemplateParams = {
+          to_email: this.email,      // A kitöltő kapja meg
+          to_name: this.name,
+          
         };
 
         const response = await emailjs.send(
           this.emailjsServiceId,
           this.emailjsTemplateId,
-          templateParams
+          adminTemplateParams
+        );
+
+        await emailjs.send(
+          this.emailjsServiceId,
+          this.emailjsToUserTemplateId, // A kért új template ID
+          userTemplateParams
         );
 
         console.log('SUCCESS!', response.status, response.text);
@@ -74,9 +86,8 @@ export class Aszf {
         this.resetForm();
 
         setTimeout(() => {
-          this.isSuccess = false;
-          this.cdr.detectChanges();
-        }, 3000);
+          window.location.href = 'https://www.google.com';
+        }, 2000);
 
       } catch (error) {
         console.error('❌ Email küldési hiba:', error);
